@@ -1,0 +1,33 @@
+const express = require("express");
+const mongoose = require("mongoose");
+const dotenv = require("dotenv");
+const mentorRoutes = require("./routes/mentorRoutes");
+const learnerRoutes = require("./routes/learnerRoutes");
+const sessionRoutes = require("./routes/sessionRoutes");
+
+// Load environment variables
+dotenv.config();
+
+// Initialize express app
+const app = express();
+app.use(express.json());
+
+// Connect to MongoDB
+mongoose
+  .connect(process.env.MONGO_URI, {
+    useNewUrlParser: true,
+    useUnifiedTopology: true,
+  })
+  .then(() => console.log("MongoDB connected"))
+  .catch((err) => console.log(err));
+
+// Use routes
+app.use(mentorRoutes);
+app.use(learnerRoutes);
+app.use(sessionRoutes);
+
+// Start the server
+const PORT = process.env.PORT || 5000;
+app.listen(PORT, () => {
+  console.log(`Server is running on port ${PORT}`);
+});
